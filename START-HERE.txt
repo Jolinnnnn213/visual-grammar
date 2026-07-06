@@ -1,0 +1,26 @@
+SLIDE FOUNDRY — QUICK START
+
+1. Open index.html in a browser.
+2. Click any text on the slide to rewrite it.
+3. Use + beside “Slides” to choose a new layout by its job.
+4. Change padding, type scale, theme, or accent color on the right.
+   These are system settings, so one adjustment updates the whole deck.
+5. Add an image URL in the current-slide settings when a layout has media.
+6. Duplicate a slide when its structure is already right.
+7. Export saves the editable deck data as JSON. Import opens it again later.
+8. PDF opens the browser's print window. Choose “Save as PDF.”
+9. Click text, then use Selected text on the right to set its exact size.
+10. Gallery slides provide three image slots on the shared 12-column grid:
+    a 7-column hero plus two stacked 5-column images.
+11. Present enters a clean, full-screen slide view. Use arrow keys to navigate.
+12. Shuffle images fills every available media slot with random sample photos.
+13. Enter a Deck topic and choose “Rewrite deck around this topic” to replace
+    the visible copy across every slide while preserving layouts and images.
+
+THE IDEA
+
+Content changes slide by slide.
+Layouts repeat useful relationships.
+Tokens keep the whole deck visually related.
+
+That is the core of the reference system you shared.

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111210" />
+    <title>Slide Foundry</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand" aria-label="Slide Foundry">
+        <span class="brand-mark"></span>
+        <span>Slide Foundry</span>
+      </div>
+      <input id="deckTitle" class="deck-title" value="A grammar for my decks" aria-label="Deck title" />
+      <div class="top-actions">
+        <button class="button ghost" id="undoBtn" title="Undo (⌘Z)" disabled>↶</button>
+        <button class="button ghost" id="redoBtn" title="Redo (⇧⌘Z)" disabled>↷</button>
+        <button class="button ghost" id="importBtn">Import</button>
+        <button class="button ghost" id="exportBtn">Export</button>
+        <button class="button ghost" id="pdfBtn">PDF</button>
+        <button class="button ghost" id="randomImagesBtn" title="Fill every media slot with sample photography">Shuffle images</button>
+        <button class="button primary" id="presentBtn">Present <span>⌘↵</span></button>
+        <input id="fileInput" type="file" accept="application/json" hidden />
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="slide-rail">
+        <div class="rail-head">
+          <span>Slides</span>
+          <button class="icon-button" id="addSlideBtn" title="Add slide">+</button>
+        </div>
+        <div id="thumbnails" class="thumbnails" aria-label="Slide thumbnails"></div>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="stage-toolbar">
+          <div class="crumb"><span id="slideCount">1 / 1</span><i></i><span id="layoutName">Cover</span></div>
+          <div class="toolbar-actions">
+            <button class="button ghost compact" id="duplicateBtn">Duplicate</button>
+            <button class="button ghost compact danger" id="deleteBtn">Delete</button>
+          </div>
+        </div>
+        <div class="stage-center">
+          <div id="slideCanvas" class="slide-canvas" aria-label="Editable slide canvas"></div>
+        </div>
+        <div class="canvas-hint">Click text to edit · changes save automatically</div>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-head">
+          <span class="inspector-dot"></span>
+          <div>
+            <strong>System settings</strong>
+            <span>One change, every slide</span>
+          </div>
+        </div>
+
+        <section class="setting-group topic-settings">
+          <label for="topicInput">Deck topic <span>rewrites every slide</span></label>
+          <input id="topicInput" class="text-input topic-input" type="text" placeholder="e.g. design, AI, education" />
+          <button id="applyTopicBtn" class="button topic-button">Rewrite deck around this topic</button>
+          <p>Works locally. Common topics receive more specific language; unfamiliar topics use adaptable editorial copy.</p>
+        </section>
+
+        <section class="setting-group">
+          <label>Canvas padding</label>
+          <div class="segmented" id="paddingControl">
+            <button data-value="sm">Small</button>
+            <button data-value="md" class="active">Medium</button>
+            <button data-value="lg">Large</button>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <label>Type scale</label>
+          <div class="segmented" id="scaleControl">
+            <button data-value="0.9">0.9×</button>
+            <button data-value="1" class="active">1.0×</button>
+            <button data-value="1.1">1.1×</button>
+            <button data-value="1.2">1.2×</button>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <label>Theme</label>
+          <div class="theme-options" id="themeControl">
+            <button class="theme-chip active" data-value="ink"><i style="--chip:#111210"></i>Ink</button>
+            <button class="theme-chip" data-value="paper"><i style="--chip:#f0eee8"></i>Paper</button>
+            <button class="theme-chip" data-value="cobalt"><i style="--chip:#1739d1"></i>Cobalt</button>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <label for="accentControl">Accent color <span id="accentValue">#ef4d9b</span></label>
+          <input id="accentControl" class="color-input" type="color" value="#ef4d9b" />
+        </section>
+
+        <section class="setting-group toggles">
+          <label class="toggle-row">Page numbers<input id="pageNumbers" type="checkbox" checked /><span class="toggle"></span></label>
+          <label class="toggle-row">Grid overlay<input id="gridOverlay" type="checkbox" /><span class="toggle"></span></label>
+        </section>
+
+        <section class="setting-group text-size-settings">
+          <label>Selected text <span id="selectedTextLabel">Click text on the slide</span></label>
+          <div class="size-stepper">
+            <button id="fontDecrease" aria-label="Decrease font size" disabled>−</button>
+            <input id="fontSizeInput" type="number" min="8" max="120" step="1" disabled />
+            <span>px</span>
+            <button id="fontIncrease" aria-label="Increase font size" disabled>+</button>
+          </div>
+          <button id="fontReset" class="inline-reset" disabled>Use layout default</button>
+        </section>
+
+        <section class="setting-group slide-settings">
+          <div class="small-heading">CURRENT SLIDE</div>
+          <label for="eyebrowInput">Eyebrow</label>
+          <input id="eyebrowInput" class="text-input" type="text" />
+          <label>Image URLs <span id="mediaHint">optional</span></label>
+          <div id="mediaFields" class="media-fields"></div>
+          <button id="mediaApply" class="button ghost compact">Apply images</button>
+        </section>
+
+        <button id="resetBtn" class="reset-button">Reset demo deck</button>
+      </aside>
+    </main>
+
+    <dialog id="layoutDialog" class="layout-dialog">
+      <div class="dialog-head"><div><span class="small-heading">LAYOUT LIBRARY</span><h2>Choose the job of this slide</h2></div><button id="closeDialog" class="icon-button">×</button></div>
+      <div id="layoutLibrary" class="layout-library"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="printDeck" class="print-deck" aria-hidden="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
