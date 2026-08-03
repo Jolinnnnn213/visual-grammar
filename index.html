@@ -19,6 +19,7 @@
         <button class="button ghost" id="redoBtn" title="Redo (⇧⌘Z)" disabled>↷</button>
         <button class="button ghost" id="importBtn">Import</button>
         <button class="button ghost" id="exportBtn">Export</button>
+        <button class="button ghost" id="pptxBtn" title="Export an editable PowerPoint for Canva">PPTX</button>
         <button class="button ghost" id="pdfBtn">PDF</button>
         <button class="button ghost" id="randomImagesBtn" title="Fill every media slot with sample photography">Shuffle images</button>
         <button class="button primary" id="presentBtn">Present <span>⌘↵</span></button>
@@ -118,9 +119,17 @@
           <div class="small-heading">CURRENT SLIDE</div>
           <label for="eyebrowInput">Eyebrow</label>
           <input id="eyebrowInput" class="text-input" type="text" />
-          <label>Image URLs <span id="mediaHint">optional</span></label>
+          <label>Media slots <span id="mediaHint">optional</span></label>
           <div id="mediaFields" class="media-fields"></div>
-          <button id="mediaApply" class="button ghost compact">Apply images</button>
+          <div id="mediaRevealSetting" class="media-reveal-setting" hidden>
+            <label>Media appearance</label>
+            <div id="mediaRevealControl" class="segmented media-reveal-control" aria-label="Media appearance">
+              <button data-value="all">All at once</button>
+              <button data-value="sequence">Reveal on click</button>
+            </div>
+            <span class="field-note">Click the slide to reveal each slot in order.</span>
+          </div>
+          <button id="mediaApply" class="button ghost compact">Apply media</button>
         </section>
 
         <button id="resetBtn" class="reset-button">Reset demo deck</button>
@@ -134,6 +143,8 @@
 
     <div id="toast" class="toast" role="status"></div>
     <div id="printDeck" class="print-deck" aria-hidden="true"></div>
+    <script src="vendor/pptxgen.bundle.js"></script>
+    <script src="pptx-export.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
