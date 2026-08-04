@@ -406,7 +406,6 @@ els.canvas.addEventListener("focusout", event => {
   editSnapshot = null;
   render();
 });
-els.canvas.addEventListener("keydown", event => { if (event.target.matches("[contenteditable]" ) && event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.target.blur(); } });
 function openSlide(index) {
   const nextIndex = Math.max(0, Math.min(state.slides.length - 1, index));
   const changed = nextIndex !== state.current;
