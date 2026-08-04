@@ -406,6 +406,42 @@ els.canvas.addEventListener("input", event => {
   setDeep(state.slides[state.current], target.dataset.field, target.innerText);
   queueSave();
 });
+els.canvas.addEventListener("keydown", event => {
+  const target = event.target.closest("[contenteditable='true']");
+  if (!target || event.key !== "Enter") return;
+
+  // Preserve Command/Ctrl + Enter for presentation mode.
+  if (event.metaKey || event.ctrlKey) return;
+
+  event.preventDefault();
+
+  const selection = window.getSelection();
+  if (!selection.rangeCount) return;
+
+  const range = selection.getRangeAt(0);
+  range.deleteContents();
+
+  const lineBreak = document.createElement("br");
+  range.insertNode(lineBreak);
+
+  // Keeps the cursor visible on a new empty line.
+  if (!lineBreak.nextSibling) {
+    lineBreak.parentNode.appendChild(document.createElement("br"));
+  }
+
+  range.setStartAfter(lineBreak);
+  range.collapse(true);
+
+  selection.removeAllRanges();
+  selection.addRange(range);
+
+  target.dispatchEvent(
+    new InputEvent("input", {
+      bubbles: true,
+      inputType: "insertLineBreak"
+    })
+  );
+});
 els.canvas.addEventListener("focusout", event => {
   const target = event.target.closest("[data-field]"); if (!target) return;
   if (editSnapshot && editSnapshot !== JSON.stringify(state)) {
