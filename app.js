@@ -95,7 +95,17 @@ function fitClass(value = "") {
 }
 function fontSizeForSlide(size) { return `${Number(size) / 9.6}cqw`; }
 function fieldStyle(slide, field) { const size = slide.textStyles?.[field]?.fontSize; return size ? ` style="font-size:${fontSizeForSlide(size)}"` : ""; }
-function editable(slide, field, value, className, tag = "div") { return `<${tag} class="${className} ${fitClass(value)}" contenteditable="true" data-field="${field}" spellcheck="true"${fieldStyle(slide, field)}>${esc(value)}</${tag}>`; }
+function editable(slide, field, value, className, tag = "div") {
+  const formattedValue = esc(value).replace(/\n/g, "<br>");
+
+  return `<${tag}
+    class="${className} ${fitClass(value)}"
+    contenteditable="true"
+    data-field="${field}"
+    spellcheck="true"
+    ${fieldStyle(slide, field)}
+  >${formattedValue}</${tag}>`;
+}
 function isSavedMedia(url = "") { return String(url).startsWith(MEDIA_KEY_PREFIX); }
 function resolvedMediaUrl(url = "") { return isSavedMedia(url) ? mediaCache.get(url) || "" : url; }
 function mediaStyle(url) { const resolved = resolvedMediaUrl(url); return resolved ? `style="background-image:url('${esc(resolved).replace(/'/g, "%27")}')"` : ""; }
