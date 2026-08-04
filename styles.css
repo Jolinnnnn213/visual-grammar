@@ -346,3 +346,7 @@ body.presenting .slide-canvas { width: min(100vw, 177.777vh); height: min(100vh,
   .topbar { grid-template-columns: 190px 1fr 500px; }
   .layout-library { grid-template-columns: repeat(2, 1fr); }
 }
+[data-field] {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
