@@ -393,7 +393,7 @@ els.canvas.addEventListener("focusin", event => {
 });
 els.canvas.addEventListener("input", event => {
   const target = event.target.closest("[data-field]"); if (!target) return;
-  setDeep(state.slides[state.current], target.dataset.field, target.innerText.trim());
+  setDeep(state.slides[state.current], target.dataset.field, target.innerText);
   queueSave();
 });
 els.canvas.addEventListener("focusout", event => {
